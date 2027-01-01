@@ -494,7 +494,7 @@ function quests(){if(st.dq&&Date.now()-st.dq.t<864e5)return;
 const pool=[...POOL],list=[];while(list.length<3){const[k,name,v]=pool.splice(Math.floor(Math.random()*pool.length),1)[0],[goal,prize]=v[Math.floor(Math.random()*v.length)];list.push({k,name,goal,prize,base:st[k]||0,done:0})}
 st.dq={t:Date.now(),list};draw()}
 const have=q=>Math.min((st[q.k]||0)-q.base,q.goal);
-const APP_LINK="https://t.me/bitcoin_only_bot",FRIENDS=5,FPRIZE=10000;
+const APP_LINK="https://t.me/bitcoin_only_bot",FRIENDS=5,FPRIZE=100000;
 let friends=0,refBusy=false,friendsErr=false;
 // друг засчитывается пригласившему после первого нажатия на биткоин
 function countRef(){const m=String(tgApp&&tgApp.initDataUnsafe&&tgApp.initDataUnsafe.start_param||"").match(/^ref_(\d+)$/);
