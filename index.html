@@ -306,7 +306,7 @@ else{const d=JSON.parse(localStorage.getItem("btc7"));if(d&&d.l)st=d}
 localStorage.removeItem("btc7")}catch(e){tampered=true}
 items.forEach((_,i)=>st.l[i]=st.l[i]||0);
 // Глобальное обновление прогресса: каждый игрок обнуляется один раз при первом входе в эту версию.
-if(st.rs!==3){st={n:0,l:items.map(()=>0),rs:3}}
+if(st.rs!==4){st={n:0,l:items.map(()=>0),rs:4}}
 if(owner&&!st.gift){st.n+=100e6;st.gift=1}
 const btc=v=>(v/1e6).toFixed(6).replace(".",",");
 const power=()=>(owner?9999:0)+(1+st.l[0]+st.l[4]*5+st.l[8]*25+st.l[11]*200+st.l[14]*1000+st.l[17]*5000+st.l[20]+st.l[21]+st.l[24]*2+st.l[26]*3)*2**st.l[3]*2**st.l[13]*3**st.l[19], auto=()=>(owner?10000:0)+(st.l[1]+st.l[2]*10+st.l[5]*50+st.l[6]*250+st.l[9]*1000+st.l[10]*5000+st.l[12]*25000+st.l[15]*100000+st.l[16]*500000+st.l[18]*2500000+st.l[22]+st.l[23]+st.l[25]*2+st.l[27]*4)*2**st.l[13]*3**st.l[19];
@@ -393,7 +393,7 @@ function myId(){if(tgId)return String(tgId);if(!st.pid){st.pid="p"+Math.random()
 const tgUser=()=>tgApp&&tgApp.initDataUnsafe&&tgApp.initDataUnsafe.user||{};
 const myName=()=>(st.name||tgUser().first_name||"Игрок "+myId().slice(-4)).slice(0,24);
 const myAvatar=()=>tgUser().photo_url||"";
-const base=DB_URL.replace(/\\/$/,"");
+const base=DB_URL.replace(/\/$/,"");
 function send(){if(!base)return Promise.resolve();return fetch(`${base}/top/${myId()}.json`,{method:"PUT",body:JSON.stringify({name:myName(),n:Math.floor(st.n),avatar:myAvatar()})}).then(r=>{if(!r.ok)throw 0})}
 function initials(name){return (String(name||"И").trim().split(/\\s+/).slice(0,2).map(x=>x[0]||"").join("")||"И").toUpperCase()}
 function show(rows){$("top").innerHTML=rows.map(r=>{const avatar=r.avatar?`<img class="av" src="${esc(r.avatar)}" alt="">`:`<span class="av av-fallback">${esc(initials(r.name))}</span>`;return `<li${r.me?' class="me"':""}>${avatar}<span class="leader-info"><b>${esc(r.name)}</b><small>${btc(r.n)} BTC</small></span></li>`}).join("")}
