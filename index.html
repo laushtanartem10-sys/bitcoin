@@ -394,14 +394,14 @@ const tgUser=()=>tgApp&&tgApp.initDataUnsafe&&tgApp.initDataUnsafe.user||{};
 const myName=()=>(st.name||tgUser().first_name||"Игрок "+myId().slice(-4)).slice(0,24);
 const myAvatar=()=>tgUser().photo_url||"";
 const base=DB_URL.replace(/\/$/,"");
-function send(){if(!base)return Promise.resolve();return fetch(`${base}/top/${myId()}.json`,{method:"PUT",body:JSON.stringify({name:myName(),n:Math.floor(st.n),avatar:myAvatar()})}).then(r=>{if(!r.ok)throw 0})}
+function send(){if(!base)return Promise.resolve();return fetch(`${base}/top/${myId()}.json`,{method:"PUT",body:JSON.stringify({name:myName(),n:Math.floor(st.n),avatar:myAvatar(),lastSeen:Date.now()})}).then(r=>{if(!r.ok)throw 0})}
 function initials(name){return (String(name||"И").trim().split(/\\s+/).slice(0,2).map(x=>x[0]||"").join("")||"И").toUpperCase()}
 function show(rows){$("top").innerHTML=rows.map(r=>{const avatar=r.avatar?`<img class="av" src="${esc(r.avatar)}" alt="">`:`<span class="av av-fallback">${esc(initials(r.name))}</span>`;return `<li${r.me?' class="me"':""}>${avatar}<span class="leader-info"><b>${esc(r.name)}</b><small>${btc(r.n)} BTC</small></span></li>`}).join("")}
 $("topen").onclick=async()=>{$("topwin").style.display="block";const me={name:myName(),n:st.n,me:true};show([me]);
 if(!base)return $("tnote").textContent="Онлайн-база ещё не подключена";
 $("tnote").textContent="Загрузка…";
 try{await send();const r=await fetch(`${base}/top.json`);if(!r.ok)throw 0;const all=await r.json()||{};
-show(Object.entries(all).map(([id,v])=>({name:v.name,n:Number(v.n)||0,avatar:v.avatar||"",me:id==st.pid})).sort((a,b)=>b.n-a.n).slice(0,50));$("tnote").textContent="Топ игроков онлайн"}
+show(Object.entries(all).filter(([id,v])=>v&&Number(v.lastSeen)>0).map(([id,v])=>({name:v.name,n:Number(v.n)||0,avatar:v.avatar||"",me:id==myId()})).sort((a,b)=>b.n-a.n).slice(0,50));$("tnote").textContent="Топ игроков онлайн"}
 catch(e){$("tnote").textContent="Нет связи с базой"}};
 setInterval(()=>{send().catch(()=>{})},30000);
 $("tclose").onclick=()=>$("topwin").style.display="none";
