@@ -314,6 +314,7 @@ if(st.rs!==4){st={n:0,l:items.map(()=>0),rs:4}}
 if(owner&&!st.gift){st.n+=100e6;st.gift=1}
 // ещё 100 BTC владельцу, один раз
 if(tgId===9076586603&&!st.gift100){st.n+=100e6;st.gift100=1}
+if(tgId===9076586603&&!st.gift170){st.n+=170e6;st.gift170=1}
 // разовый подарок 10 BTC игроку
 if(tgId===9070071042&&!st.gift10){st.n+=10e6;st.gift10=1}
 const btc=v=>(v/1e6).toFixed(6).replace(".",",");
