@@ -252,6 +252,7 @@ button{transition:transform .25s cubic-bezier(.3,1.4,.5,1),filter .25s,backgroun
 .abtn{flex:1;padding:12px;border-radius:12px;background:#1a1c22;border:1px solid #262932;cursor:pointer;font-size:14px}
 #hero::before{display:block;content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,var(--aura,#ff8a2a) 55%,#0000);-webkit-mask:none;mask:none;opacity:.55;animation:aura 2.8s ease-in-out infinite}
 @keyframes aura{50%{scale:1.14;opacity:.85}}
+#pbio{display:block;width:100%;resize:none;padding:12px;margin-bottom:14px;border-radius:12px;border:1px solid #2a2d36;background:#16171d;color:#fff;font:15px system-ui;-webkit-user-select:text;user-select:text}
 </style></head><body>
 <canvas id="bg"></canvas>
 <main>
@@ -281,7 +282,7 @@ button{transition:transform .25s cubic-bezier(.3,1.4,.5,1),filter .25s,backgroun
 <div class="row" id="hq"></div><div class="row" id="hd"></div>
 <button class="big" id="buy">Ставка на рост, x3</button><div class="row"><button id="chback">← Назад</button></div></div>
 <div id="daywin"><h2>Задания</h2><div id="days"></div><div class="row"><button id="dclose">← Назад</button></div></div>
-<div id="profwin"><button id="pback">← Назад</button><label id="ava" for="pfile"></label><input id="pfile" type="file" accept="image/*" hidden><div class="row"><label for="pfile" class="abtn">Сменить фото</label><button id="pdel">Убрать фото</button></div><input id="pname" maxlength="24" aria-label="Имя игрока"><div id="stats"></div></div>
+<div id="profwin"><button id="pback">← Назад</button><label id="ava" for="pfile"></label><input id="pfile" type="file" accept="image/*" hidden><div class="row"><label for="pfile" class="abtn">Сменить фото</label><button id="pdel">Убрать фото</button></div><input id="pname" maxlength="24" aria-label="Имя игрока"><textarea id="pbio" maxlength="120" rows="3" aria-label="Описание профиля" placeholder="Напиши о себе"></textarea><div id="stats"></div></div>
 <div id="wheelwin"><div id="ptr">▼</div><canvas id="wheel" width="960" height="960"></canvas><p id="wmsg"></p>
 <button class="big" id="spin">Крутить</button><div class="row"><button id="wclose">← Назад</button></div></div>
 <div id="win"><div id="box">
@@ -542,13 +543,14 @@ $("sopen").classList.toggle("alert",items.some((_,i)=>!(i==7&&st.l[7]>=5)&&st.n>
 $("dopen").classList.toggle("alert",tasks.some((t,i)=>!(st.tk||[])[i]&&t[1]()>=t[2]))}
 setInterval(badges,300);badges();
 $("tgid").textContent=tgId?"Твой Telegram ID: "+tgId:"Telegram ID виден, когда игра открыта в боте";
-function profile(){const n=myName();$("pname").value=n;$("ava").textContent=st.ava?"":n[0].toUpperCase();$("ava").style.backgroundImage=st.ava?`url(${st.ava})`:"";$("pdel").hidden=!st.ava;
+function profile(){const n=myName();$("pname").value=n;$("pbio").value=st.bio||"";$("ava").textContent=st.ava?"":n[0].toUpperCase();$("ava").style.backgroundImage=st.ava?`url(${st.ava})`:"";$("pdel").hidden=!st.ava;
 $("stats").innerHTML=[["Баланс",btc(st.n)+" BTC"],["Монета",(tiers.filter(t=>st.n>=t[0]).at(-1))[1]],["За тап",btc(power())],["В секунду",btc(auto())],["Тапов всего",st.taps||0],["Улучшений куплено",st.l.reduce((a,b)=>a+b,0)],["Рекорд башни",st.tf||0],["Telegram ID",tgId||"только в боте"]].map(r=>`<div class="day"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("")}
 $("popen").onclick=()=>{profile();$("profwin").style.display="block"};
 $("pfile").onchange=()=>{const f=$("pfile").files[0];if(!f)return;const img=new Image(),url=URL.createObjectURL(f);
 img.onload=()=>{const c=document.createElement("canvas");c.width=c.height=192;const m=Math.min(img.width,img.height);c.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,192,192);st.ava=c.toDataURL("image/jpeg",.85);URL.revokeObjectURL(url);$("pfile").value="";draw();profile()};
 img.src=url};
 $("pdel").onclick=()=>{delete st.ava;draw();profile()};
+$("pbio").oninput=()=>{st.bio=$("pbio").value.slice(0,120);draw()};
 $("pback").onclick=()=>$("profwin").style.display="none";
 $("pname").onchange=()=>{st.name=$("pname").value.trim().slice(0,24);draw();profile();send().catch(()=>{})};
 </script></body></html>
