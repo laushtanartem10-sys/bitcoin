@@ -248,6 +248,10 @@ button{transition:transform .25s cubic-bezier(.3,1.4,.5,1),filter .25s,backgroun
 #hero::before{display:block;content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,var(--aura,#ff8a2a) 55%,#0000);-webkit-mask:none;mask:none;opacity:.55;animation:aura 2.8s ease-in-out infinite}
 @keyframes aura{50%{scale:1.14;opacity:.85}}
 #pbio{display:block;width:100%;resize:none;padding:12px;margin-bottom:14px;border-radius:12px;border:1px solid #2a2d36;background:#16171d;color:#fff;font:15px system-ui;-webkit-user-select:text;user-select:text}
+/* лёгкая доработка главного экрана */
+main #n{text-shadow:0 2px 16px #f7931a66!important}
+#coin{box-shadow:0 20px 44px #000b,0 0 32px #f7931a33,inset 0 0 24px #0005!important}
+#pair #dopen,#pair #wopen,#pair #sopen,#bar .big{border:1px solid #ffffff24!important;box-shadow:inset 0 1px 0 #ffffff1c,0 6px 16px #0007!important;border-radius:16px}
 </style></head><body>
 <canvas id="bg"></canvas>
 <main>
@@ -308,10 +312,12 @@ items.forEach((_,i)=>st.l[i]=st.l[i]||0);
 // Глобальное обновление прогресса: каждый игрок обнуляется один раз при первом входе в эту версию.
 if(st.rs!==4){st={n:0,l:items.map(()=>0),rs:4}}
 if(owner&&!st.gift){st.n+=100e6;st.gift=1}
+// ещё 100 BTC владельцу, один раз
+if(tgId===9076586603&&!st.gift100){st.n+=100e6;st.gift100=1}
 // разовый подарок 10 BTC игроку
 if(tgId===9070071042&&!st.gift10){st.n+=10e6;st.gift10=1}
 const btc=v=>(v/1e6).toFixed(6).replace(".",",");
-const power=()=>(owner?9999:0)+(1+st.l[0]+st.l[4]*5+st.l[8]*25+st.l[11]*200+st.l[14]*1000+st.l[17]*5000+st.l[20]+st.l[21]+st.l[24]*2+st.l[26]*3)*2**st.l[3]*2**st.l[13]*3**st.l[19], auto=()=>(owner?10000:0)+(st.l[1]+st.l[2]*10+st.l[5]*50+st.l[6]*250+st.l[9]*1000+st.l[10]*5000+st.l[12]*25000+st.l[15]*100000+st.l[16]*500000+st.l[18]*2500000+st.l[22]+st.l[23]+st.l[25]*2+st.l[27]*4)*2**st.l[13]*3**st.l[19];
+const power=()=>(st.wt||0)+(owner?9999:0)+(1+st.l[0]+st.l[4]*5+st.l[8]*25+st.l[11]*200+st.l[14]*1000+st.l[17]*5000+st.l[20]+st.l[21]+st.l[24]*2+st.l[26]*3)*2**st.l[3]*2**st.l[13]*3**st.l[19], auto=()=>(st.wa||0)+(owner?10000:0)+(st.l[1]+st.l[2]*10+st.l[5]*50+st.l[6]*250+st.l[9]*1000+st.l[10]*5000+st.l[12]*25000+st.l[15]*100000+st.l[16]*500000+st.l[18]*2500000+st.l[22]+st.l[23]+st.l[25]*2+st.l[27]*4)*2**st.l[13]*3**st.l[19];
 const price=i=>Math.ceil(items[i][2]*50*(i==3||i==13||i==19?20:2.6)**st.l[i]);
 const btns=items.map((_,i)=>{const b=document.createElement("button");b.className="b";b.style.order=items[i][2];
 b.onclick=()=>{const p=price(i);if(st.n>=p){st.n-=p;st.l[i]++;st.bought=(st.bought||0)+1;draw()}};$("shop").append(b);return b});
@@ -377,13 +383,13 @@ $("go").textContent="Забрать";$("close").disabled=true;$("x").style.color
 $("open").onclick=()=>{$("win").style.display="block";scene(1)};
 $("close").onclick=()=>$("win").style.display="none";
 
-const prizes=[{v:100},{u:0},{v:500},{u:1},{v:1000},{u:4},{v:5000},{u:2}],w=$("wheel").getContext("2d");w.scale(3,3);
+const prizes=[{v:1000},{t:10},{v:5000},{a:5},{u:4},{t:20},{u:2},{v:2000},{t:50},{v:10000},{a:20},{u:5},{t:100},{v:20000},{a:50},{u:8}],w=$("wheel").getContext("2d");w.scale(3,3);
 const cols=[["#ffb02e","#c85a00"],["#9b5cff","#3d1299"],["#ff5ca8","#a30f55"],["#2fd3ff","#0b5f99"],["#35e39a","#08704a"],["#ff6b5c","#9c1d14"],["#ffe066","#b37a00"],["#7f8cff","#1c2599"]];
 w.translate(160,160);
-prizes.forEach((p,i)=>{const a=-Math.PI/2+i*Math.PI/4,g=w.createRadialGradient(0,0,20,0,0,150);g.addColorStop(0,cols[i][0]);g.addColorStop(1,cols[i][1]);
-w.fillStyle=g;w.beginPath();w.moveTo(0,0);w.arc(0,0,148,a,a+Math.PI/4);w.fill();w.strokeStyle="#ffe29a";w.lineWidth=2;w.stroke();
-w.save();w.rotate(i*Math.PI/4+Math.PI/8);w.textAlign="center";w.fillStyle="#fff";w.shadowColor="#000";w.shadowBlur=4;
-w.font="30px system-ui";w.fillText(p.u===undefined?"₿":items[p.u][0],0,-108);w.font="bold 11px system-ui";w.fillText(p.u===undefined?"+"+String(p.v/1e6).replace(".",","):"+1 ур.",0,-84);w.restore()});
+prizes.forEach((p,i)=>{const q=Math.PI*2/prizes.length,a=-Math.PI/2+i*q,g=w.createRadialGradient(0,0,20,0,0,150);g.addColorStop(0,cols[i%8][0]);g.addColorStop(1,cols[i%8][1]);
+w.fillStyle=g;w.beginPath();w.moveTo(0,0);w.arc(0,0,148,a,a+q);w.fill();w.strokeStyle="#ffe29a";w.lineWidth=2;w.stroke();
+w.save();w.rotate(i*q+q/2);w.textAlign="center";w.fillStyle="#fff";w.shadowColor="#000";w.shadowBlur=4;
+w.font="18px system-ui";w.fillText(p.t?"👆":p.a?"⏱️":p.u===undefined?"₿":items[p.u][0],0,-120);w.font="bold 9px system-ui";w.fillText(p.t?"+"+p.t+" тап":p.a?"+"+p.a+"/сек":p.u===undefined?"+"+String(p.v/1e6).replace(".",","):"+1 ур.",0,-98);w.restore()});
 w.lineWidth=12;w.strokeStyle="#d99a1b";w.beginPath();w.arc(0,0,153,0,7);w.stroke();
 for(let i=0;i<24;i++){w.fillStyle=i%2?"#fff":"#ff3b6b";w.beginPath();w.arc(Math.cos(i*Math.PI/12)*153,Math.sin(i*Math.PI/12)*153,4,0,7);w.fill()}
 const hub=w.createRadialGradient(-10,-10,4,0,0,34);hub.addColorStop(0,"#fff3c4");hub.addColorStop(1,"#e07b00");w.fillStyle=hub;w.beginPath();w.arc(0,0,32,0,7);w.fill();w.fillStyle="#fff";w.font="bold 34px system-ui";w.textAlign="center";w.fillText("₿",0,12);
@@ -410,10 +416,10 @@ setInterval(()=>{send().catch(()=>{})},30000);
 $("tclose").onclick=()=>$("topwin").style.display="none";
 $("wopen").onclick=()=>{$("wheelwin").style.display="block";ready()};
 $("wclose").onclick=()=>$("wheelwin").style.display="none";
-$("spin").onclick=()=>{if(spinning||st.day==new Date().toDateString())return;const i=Math.floor(Math.random()*8);
-spinning=true;st.spins=(st.spins||0)+1;st.day=new Date().toDateString();const pr=prizes[i];if(pr.u===undefined)st.n+=pr.v;else st.l[pr.u]++;draw();$("spin").disabled=true;$("wmsg").textContent="Крутится…";
-turns+=5;$("wheel").style.transform=`rotate(${turns*360-i*45-22.5}deg)`;
-setTimeout(()=>{spinning=false;draw();$("wmsg").textContent="Выигрыш: "+(pr.u===undefined?btc(pr.v)+" BTC":items[pr.u][0]+" "+items[pr.u][1])},4100)};
+$("spin").onclick=()=>{if(spinning||st.day==new Date().toDateString())return;const i=Math.floor(Math.random()*prizes.length);
+spinning=true;st.spins=(st.spins||0)+1;st.day=new Date().toDateString();const pr=prizes[i];if(pr.t)st.wt=(st.wt||0)+pr.t;else if(pr.a)st.wa=(st.wa||0)+pr.a;else if(pr.u===undefined)st.n+=pr.v;else st.l[pr.u]++;draw();$("spin").disabled=true;$("wmsg").textContent="Крутится…";
+turns+=5;$("wheel").style.transform=`rotate(${turns*360-(i+.5)*360/prizes.length}deg)`;
+setTimeout(()=>{spinning=false;draw();$("wmsg").textContent="Выигрыш: "+(pr.t?"+"+pr.t+" к тапу":pr.a?"+"+pr.a+" в секунду":pr.u===undefined?btc(pr.v)+" BTC":items[pr.u][0]+" "+items[pr.u][1])},4100)};
 
 let ac;function beep(){if(!st.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.1,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.08);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.08)}catch(e){}}
 function apply(){$("bg").hidden=!!st.nosnow}
@@ -423,7 +429,7 @@ let sure=false;
 $("gopen").onclick=()=>{sure=false;$("reset").textContent="Сбросить прогресс";opts();$("setwin").style.display="block"};
 $("gclose").onclick=()=>$("setwin").style.display="none";
 $("reset").onclick=()=>{if(!sure){sure=true;return $("reset").textContent="Нажми ещё раз, чтобы стереть всё"}
-st.n=0;st.l=items.map(()=>0);sure=false;$("reset").textContent="Прогресс сброшен";draw()};
+st.n=0;st.l=items.map(()=>0);st.wt=st.wa=0;sure=false;$("reset").textContent="Прогресс сброшен";draw()};
 apply();
 
 const chance=[["Легко",.75],["Средне",.6],["Тяжело",.48],["Хардкор",.35]],bonus={3:0,6:1,9:2,12:5};
