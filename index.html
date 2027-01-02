@@ -252,6 +252,13 @@ button{transition:transform .25s cubic-bezier(.3,1.4,.5,1),filter .25s,backgroun
 main #n{text-shadow:0 2px 16px #f7931a66!important}
 #coin{box-shadow:0 20px 44px #000b,0 0 32px #f7931a33,inset 0 0 24px #0005!important}
 #pair #dopen,#pair #wopen,#pair #sopen,#bar .big{border:1px solid #ffffff24!important;box-shadow:inset 0 1px 0 #ffffff1c,0 6px 16px #0007!important;border-radius:16px}
+#hero.two{display:flex!important;justify-content:center;align-items:center;gap:12px;width:100%!important}
+#hero.two #coin,#coin2{width:min(44vw,170px)!important;height:min(44vw,170px)!important;flex:0 0 auto;margin:0}
+#coin2{display:none;padding:0;overflow:hidden;border-style:double;border-width:6px;border-radius:50%;touch-action:none}
+#coin2 svg{width:100%;height:100%;display:block}#hero.two #coin2{display:block}#coin2:active{scale:.95}
+#buy2{display:block;margin:0 auto 12px;padding:12px 16px;border-radius:14px;border:1px solid #ffc25c;background:#3a2a0c;font-weight:700}
+#buy2note{font-size:12px;color:#9fb0c8;margin:0 16px 12px}
+#buy2[hidden],#buy2note[hidden]{display:none}
 </style></head><body>
 <canvas id="bg"></canvas>
 <main>
@@ -260,7 +267,7 @@ main #n{text-shadow:0 2px 16px #f7931a66!important}
 <div id="n"></div><div id="s"></div>
 <div id="hero"><button id="coin" aria-label="Тапнуть биткоин"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs><circle cx="100" cy="100" r="95" fill="none" stroke="url(#rim)" stroke-width="9"/><circle cx="100" cy="100" r="87" fill="none" stroke="#fff8" stroke-width="5" stroke-dasharray="2 5"/><circle cx="100" cy="100" r="77" fill="#0000001f" stroke="url(#rim)" stroke-width="6"/><circle cx="100" cy="100" r="66" fill="none" stroke="#fff6" stroke-width="2" stroke-dasharray="1 8" stroke-linecap="round"/><g transform="rotate(13 100 100)" font-family="system-ui" font-size="112" font-weight="900" text-anchor="middle"><text x="103" y="145" fill="#0007">₿</text><text x="100" y="140" fill="#fff" stroke="url(#rim)" stroke-width="3">₿</text></g><path class="tw" transform="translate(48 52) scale(1)" d="M0-12Q2-2 12 0Q2 2 0 12Q-2 2-12 0Q-2-2 0-12Z" fill="#fff"/><path class="tw" transform="translate(156 70) scale(0.7)" d="M0-12Q2-2 12 0Q2 2 0 12Q-2 2-12 0Q-2-2 0-12Z" fill="#fff"/><path class="tw" transform="translate(140 158) scale(0.5)" d="M0-12Q2-2 12 0Q2 2 0 12Q-2 2-12 0Q-2-2 0-12Z" fill="#fff"/></svg></button></div>
 <p id="rank" style="font-size:13px;color:#cfd9ee"></p>
-<div id="pair"><button class="big" id="dopen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l2 2 3-4M4 16l2 2 3-4M12 6h8M12 16h8"/></svg><span>Задания</span></button><button class="big" id="wopen" style="width:100%;padding:20px;font-size:22px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 3v18M3 12h18M6 6l12 12M18 6L6 18"/></svg><span>Колесо</span></button><button class="big" id="sopen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 11l7-7 7 7"/></svg><span>Улучшения</span></button></div>
+<button id="buy2">Второй биткоин за 299 ⭐</button><p id="buy2note">Игровое улучшение. Настоящие деньги игра не выплачивает.</p><div id="pair"><button class="big" id="dopen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l2 2 3-4M4 16l2 2 3-4M12 6h8M12 16h8"/></svg><span>Задания</span></button><button class="big" id="wopen" style="width:100%;padding:20px;font-size:22px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 3v18M3 12h18M6 6l12 12M18 6L6 18"/></svg><span>Колесо</span></button><button class="big" id="sopen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 11l7-7 7 7"/></svg><span>Улучшения</span></button></div>
 <div id="bar"><button class="big" id="chopen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18M4 8h4v8H4zM17 3v18M15 6h4v7h-4z"/></svg><span>График</span></button><button class="big" id="topen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4c0 4 2 5 4 5M16 6h4c0 4-2 5-4 5M12 13v5M8 20h8"/></svg><span>Лидеры</span></button><button class="big" id="copen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10v7a5 5 0 01-10 0zM7 9L3 7M17 9l4-2M10 12h.1M14 12h.1M10 17h4"/></svg><span>Корова</span></button><button class="big" id="open"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 3 5 8 3 13H9C7 11 8 6 12 3zM9 13l-4 5h4M15 13l4 5h-4M12 9v.1M12 19v3"/></svg><span>Ракета</span></button></div>
 </main>
 <div id="shopwin"><p id="sbal"></p><div id="shop"></div><div class="row" style="margin-top:12px"><button id="sclose">← Назад</button></div></div>
@@ -527,6 +534,23 @@ loadFriends();
 setInterval(()=>{if($("daywin").style.display=="block")days()},30000);
 $("dclose").onclick=()=>$("daywin").style.display="none";
 
+
+// ВТОРОЙ БИТКОИН ЗА ЗВЁЗДЫ. Впиши сюда адрес своего Cloudflare Worker (без / в конце)
+const PAY_URL="https://bitcoin-pay.laushtan-artem10.workers.dev";
+const coin2=document.createElement("button");coin2.id="coin2";coin2.setAttribute("aria-label","Тапнуть второй биткоин");
+coin2.innerHTML=$("coin").innerHTML;coin2.onclick=$("coin").onclick;$("hero").append(coin2);
+const skin2=()=>{coin2.style.cssText=$("coin").style.cssText;coin2.disabled=$("coin").disabled};
+new MutationObserver(skin2).observe($("coin"),{attributes:true,attributeFilter:["style","disabled"]});
+function unlock2(){skin2();$("hero").classList.add("two");$("buy2").hidden=$("buy2note").hidden=true}
+function has2(){if(!PAY_URL||!tgId)return Promise.resolve(false);return fetch(`${PAY_URL}/has?id=${tgId}`).then(r=>r.json()).then(d=>{if(d.paid){st.coin2=1;draw();unlock2()}return !!d.paid}).catch(()=>false)}
+$("buy2").onclick=async()=>{const note=$("buy2note");
+if(!tgId||!tgApp.openInvoice)return note.textContent="Купить можно только в игре внутри Telegram";
+if(!PAY_URL)return note.textContent="Покупка пока не подключена";
+$("buy2").disabled=true;
+try{if(await has2())return;const d=await(await fetch(PAY_URL+"/invoice")).json();if(!d.link)throw 0;
+tgApp.openInvoice(d.link,status=>{if(status=="paid"){st.coin2=1;draw();unlock2()}})}
+catch(e){note.textContent="Не получилось открыть оплату, попробуй позже"}finally{$("buy2").disabled=false}};
+if(st.coin2)unlock2();else has2();
 const c=$("bg"),x=c.getContext("2d");
 const fl=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),r:.5+Math.random()*2.5}));
 (function snow(){const d=window.devicePixelRatio||1,W=innerWidth,H=innerHeight;if(c.width!=Math.round(W*d)||c.height!=Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);
